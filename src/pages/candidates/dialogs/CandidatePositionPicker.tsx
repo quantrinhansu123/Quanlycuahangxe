@@ -4,7 +4,7 @@ import { clsx } from 'clsx';
 import { Command, CommandInput, CommandItem, CommandList } from '../../../components/ui/command';
 import { Popover, PopoverContent, PopoverTrigger } from '../../../components/ui/popover';
 import { getCandidatePositions } from '../../../data/candidateData';
-import { positionOptions } from '../data';
+import { POSITION_OPTIONS } from '../../../data/viewPermissions';
 
 const cleanName = (name: string) => name.trim().replace(/\s+/g, ' ');
 const searchKey = (name: string) => cleanName(name).toLocaleLowerCase('vi')
@@ -35,7 +35,7 @@ export default function CandidatePositionPicker({ value, onChange, disabled }: {
   }, [attempt]);
 
   const names = new Map<string, string>();
-  for (const name of [...positionOptions.map(option => option.label), ...(catalog.status === 'ready' ? catalog.names : [])]) {
+  for (const name of [...POSITION_OPTIONS, ...(catalog.status === 'ready' ? catalog.names : [])]) {
     const key = searchKey(name);
     if (key && !names.has(key)) names.set(key, name.trim());
   }

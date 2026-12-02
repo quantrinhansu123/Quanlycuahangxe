@@ -25,11 +25,6 @@ export const statusOptions: FilterOption[] = [
   { id: 'hired', label: 'Nhận việc', count: 1 },
 ];
 
-export const positionOptions: FilterOption[] = [
-  { id: 'Quản lý', label: 'Quản lý', count: 0 },
-  { id: 'Kỹ thuật viên', label: 'Kỹ thuật viên', count: 0 },
-];
-
 export const sourceOptions: FilterOption[] = [
   { id: 'Website công ty', label: 'Website công ty', count: 1 },
   { id: 'LinkedIn', label: 'LinkedIn', count: 1 },
