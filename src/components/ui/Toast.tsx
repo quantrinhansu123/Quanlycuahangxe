@@ -12,10 +12,10 @@ const icons = {
 };
 
 const styles = {
-  success: "border-emerald-500/20 bg-emerald-500/5 text-emerald-950 dark:text-emerald-50 shadow-emerald-500/10",
-  error: "border-red-500/20 bg-red-500/5 text-red-950 dark:text-red-50 shadow-red-500/10",
-  info: "border-blue-500/20 bg-blue-500/5 text-blue-950 dark:text-blue-50 shadow-blue-500/10",
-  warning: "border-amber-500/20 bg-amber-500/5 text-amber-950 dark:text-amber-50 shadow-amber-500/10",
+  success: "border-emerald-500/20 bg-emerald-500/5 text-emerald-950 shadow-emerald-500/10",
+  error: "border-red-500/20 bg-red-500/5 text-red-950 shadow-red-500/10",
+  info: "border-blue-500/20 bg-blue-500/5 text-blue-950 shadow-blue-500/10",
+  warning: "border-amber-500/20 bg-amber-500/5 text-amber-950 shadow-amber-500/10",
 };
 
 export const ToastContainer: React.FC = () => {
@@ -52,7 +52,7 @@ export const ToastContainer: React.FC = () => {
               </div>
               <button 
                 onClick={() => removeToast(toast.id)}
-                className="p-1 hover:bg-black/5 dark:hover:bg-white/5 rounded-lg transition-colors"
+                className="p-1 hover:bg-black/5 rounded-lg transition-colors"
                 aria-label="Close"
               >
                 <X size={16} className="opacity-40" />

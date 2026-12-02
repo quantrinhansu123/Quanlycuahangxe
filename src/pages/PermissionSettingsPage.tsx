@@ -166,7 +166,7 @@ const PermissionSettingsPage: React.FC = () => {
         </div>
 
         {/* Bộ lọc: Phòng ban + Vị trí + tìm module */}
-        <div className="rounded-2xl border border-amber-200/80 bg-amber-50/60 dark:bg-amber-950/20 dark:border-amber-900/40 p-4 mb-5">
+        <div className="rounded-2xl border border-amber-200/80 bg-amber-50/60 p-4 mb-5">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3">
             <div className="space-y-1.5">
               <label className="text-[11px] font-bold text-muted-foreground uppercase tracking-wider">

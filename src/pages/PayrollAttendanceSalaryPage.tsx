@@ -1369,7 +1369,7 @@ const PayrollAttendanceSalaryPage: React.FC = () => {
             <button
               type="button"
               onClick={() => setShowMealPriceEditor(true)}
-              className="inline-flex shrink-0 items-center gap-1.5 rounded-md border border-emerald-300 bg-emerald-50/70 px-2.5 py-1.5 text-xs font-semibold text-emerald-800 transition-colors hover:bg-emerald-100 dark:border-emerald-800 dark:bg-emerald-950/20 dark:text-emerald-300"
+              className="inline-flex shrink-0 items-center gap-1.5 rounded-md border border-emerald-300 bg-emerald-50/70 px-2.5 py-1.5 text-xs font-semibold text-emerald-800 transition-colors hover:bg-emerald-100"
               title={`Thiết lập đơn giá tiền ăn mặc định và riêng kỳ ${thang}/${nam}`}
               aria-label={`Thiết lập tiền ăn kỳ ${thang}/${nam}: thường ${formatTienNhap(donGiaTienAnKy)} đồng, tăng ca ${formatTienNhap(donGiaTienAnTangCaKy)} đồng`}
             >
@@ -1378,7 +1378,7 @@ const PayrollAttendanceSalaryPage: React.FC = () => {
               <span className="rounded bg-background/90 px-1.5 py-0.5 font-mono text-foreground">
                 {formatDonGiaGon(donGiaTienAnKy)}
               </span>
-              <span className="text-emerald-700/70 dark:text-emerald-300/70">· TC</span>
+              <span className="text-emerald-700/70">· TC</span>
               <span className="rounded bg-background/90 px-1.5 py-0.5 font-mono text-foreground">
                 {formatDonGiaGon(donGiaTienAnTangCaKy)}
               </span>
@@ -1505,7 +1505,7 @@ const PayrollAttendanceSalaryPage: React.FC = () => {
       )}
 
       {payrollLoadIssues.size > 0 && (
-        <div role="alert" className="shrink-0 rounded-lg border border-red-300 bg-red-50 px-3 py-2 text-sm font-medium text-red-800 dark:border-red-900 dark:bg-red-950/30 dark:text-red-300">
+        <div role="alert" className="shrink-0 rounded-lg border border-red-300 bg-red-50 px-3 py-2 text-sm font-medium text-red-800">
           Không tải được {Array.from(payrollLoadIssues).join(' và ')} tháng {thang}/{nam}. Bảng lương sẽ không cho lưu để tránh tính thiếu doanh số hoặc tiền ăn. Hãy đăng nhập lại hoặc bấm “Doanh số” để tải lại.
         </div>
       )}
@@ -1607,7 +1607,7 @@ const PayrollAttendanceSalaryPage: React.FC = () => {
                           {items.length} nhân sự
                         </span>
                         <span
-                          className="inline-flex items-baseline gap-1.5 rounded-full border border-emerald-300/70 bg-emerald-50 px-2.5 py-1 text-xs font-medium text-emerald-800 dark:border-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-200"
+                          className="inline-flex items-baseline gap-1.5 rounded-full border border-emerald-300/70 bg-emerald-50 px-2.5 py-1 text-xs font-medium text-emerald-800"
                           title="Tổng doanh số cơ sở theo cùng dữ liệu phiếu bán và bộ lọc cơ sở của trang Phiếu bán hàng."
                         >
                           Doanh số cơ sở
@@ -1622,7 +1622,7 @@ const PayrollAttendanceSalaryPage: React.FC = () => {
                             type="button"
                             onClick={() => setOrdersModal({ hoTen: coSo, loading: false, issueMode: true,
                               orders: revenueCache?.allocationIssues.filter(order => order.branches?.includes(branchKey(coSo))) || [] })}
-                            className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-amber-300 bg-amber-50 px-2.5 py-1 text-xs font-semibold text-amber-800 hover:bg-amber-100 dark:border-amber-800 dark:bg-amber-950/40 dark:text-amber-200"
+                            className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-amber-300 bg-amber-50 px-2.5 py-1 text-xs font-semibold text-amber-800 hover:bg-amber-100"
                             title={`Tổng nhân viên: ${formatVnd(tongDoanhSoNhanSu)}. Bấm xem mã phiếu và lý do chưa khớp.`}
                           >
                             <Clock3 className="h-3.5 w-3.5" aria-hidden="true" />
@@ -1838,7 +1838,7 @@ const PayrollAttendanceSalaryPage: React.FC = () => {
                     <td className="px-2 py-2 text-right">
                       <div className="px-2.5 text-base font-bold text-primary"><MoneyValue value={kq.tongCong} strong /></div>
                     </td>
-                    <td className="max-w-[220px] px-3 py-3 text-left text-xs leading-5 text-amber-700 dark:text-amber-400">
+                    <td className="max-w-[220px] px-3 py-3 text-left text-xs leading-5 text-amber-700">
                       {kq.ghiChu}
                     </td>
                     {isAdmin && (
@@ -1880,7 +1880,7 @@ const PayrollAttendanceSalaryPage: React.FC = () => {
           >
             <div className="flex items-center justify-between border-b border-border px-4 py-3 sm:px-5">
               <div className="flex items-center gap-2">
-                <span className="rounded-lg bg-emerald-100 p-2 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300">
+                <span className="rounded-lg bg-emerald-100 p-2 text-emerald-700">
                   <Utensils className="h-5 w-5" />
                 </span>
                 <div>
@@ -1899,9 +1899,9 @@ const PayrollAttendanceSalaryPage: React.FC = () => {
             </div>
 
             <div className="grid gap-3 p-4 sm:grid-cols-2 sm:p-5">
-              <section className="rounded-xl border border-emerald-200 bg-emerald-50/60 p-3 dark:border-emerald-900 dark:bg-emerald-950/20">
+              <section className="rounded-xl border border-emerald-200 bg-emerald-50/60 p-3">
                 <div className="mb-3">
-                  <h3 className="text-sm font-bold text-emerald-900 dark:text-emerald-200">Đơn giá mặc định</h3>
+                  <h3 className="text-sm font-bold text-emerald-900">Đơn giá mặc định</h3>
                   <p className="mt-0.5 text-[11px] leading-4 text-muted-foreground">Áp dụng cho kỳ mới; kỳ cũ được giữ nguyên.</p>
                 </div>
                 <div className="grid grid-cols-2 gap-2">
@@ -1943,9 +1943,9 @@ const PayrollAttendanceSalaryPage: React.FC = () => {
                 )}
               </section>
 
-              <section className="rounded-xl border border-amber-200 bg-amber-50/60 p-3 dark:border-amber-900 dark:bg-amber-950/20">
+              <section className="rounded-xl border border-amber-200 bg-amber-50/60 p-3">
                 <div className="mb-3">
-                  <h3 className="text-sm font-bold text-amber-900 dark:text-amber-200">Riêng kỳ {thang}/{nam}</h3>
+                  <h3 className="text-sm font-bold text-amber-900">Riêng kỳ {thang}/{nam}</h3>
                   <p className="mt-0.5 text-[11px] leading-4 text-muted-foreground">Chỉ thay đổi đơn giá của kỳ đang chọn.</p>
                 </div>
                 <div className="grid grid-cols-2 gap-2">

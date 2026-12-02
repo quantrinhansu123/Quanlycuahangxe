@@ -11,10 +11,8 @@ import {
   History,
   Link2,
   Loader2,
-  Moon,
   RefreshCw,
   Send,
-  Sun,
   Users,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
@@ -194,17 +192,17 @@ function mappingRowsForTemplate(detail: ZnsTemplateDetail | null, isMaintenanceT
 
 const STATUS_BADGE: Record<string, { label: string; className: string }> = {
   nhap: { label: 'Nháp', className: 'bg-muted text-muted-foreground' },
-  dang_gui: { label: 'Đang gửi', className: 'bg-amber-100 text-amber-700 dark:bg-amber-950/40 dark:text-amber-400' },
-  hoan_thanh: { label: 'Hoàn thành', className: 'bg-green-100 text-green-700 dark:bg-green-950/40 dark:text-green-400' },
-  hoan_thanh_co_loi: { label: 'Hoàn thành (có lỗi)', className: 'bg-orange-100 text-orange-700 dark:bg-orange-950/40 dark:text-orange-400' },
-  huy: { label: 'Đã hủy', className: 'bg-red-100 text-red-700 dark:bg-red-950/40 dark:text-red-400' },
+  dang_gui: { label: 'Đang gửi', className: 'bg-amber-100 text-amber-700' },
+  hoan_thanh: { label: 'Hoàn thành', className: 'bg-green-100 text-green-700' },
+  hoan_thanh_co_loi: { label: 'Hoàn thành (có lỗi)', className: 'bg-orange-100 text-orange-700' },
+  huy: { label: 'Đã hủy', className: 'bg-red-100 text-red-700' },
 };
 
 const LOG_STATUS_BADGE: Record<string, { label: string; className: string }> = {
   cho_gui: { label: 'Chờ gửi', className: 'bg-muted text-muted-foreground' },
-  thanh_cong: { label: 'Thành công', className: 'bg-green-100 text-green-700 dark:bg-green-950/40 dark:text-green-400' },
-  that_bai: { label: 'Thất bại', className: 'bg-red-100 text-red-700 dark:bg-red-950/40 dark:text-red-400' },
-  bo_qua: { label: 'Bỏ qua', className: 'bg-orange-100 text-orange-700 dark:bg-orange-950/40 dark:text-orange-400' },
+  thanh_cong: { label: 'Thành công', className: 'bg-green-100 text-green-700' },
+  that_bai: { label: 'Thất bại', className: 'bg-red-100 text-red-700' },
+  bo_qua: { label: 'Bỏ qua', className: 'bg-orange-100 text-orange-700' },
 };
 
 const ZALO_APP_ID = import.meta.env.VITE_ZALO_APP_ID as string | undefined;
@@ -338,7 +336,6 @@ const ZnsBulkSendPage: React.FC = () => {
   const [loadingTemplates, setLoadingTemplates] = useState(false);
   const [templatePermissionError, setTemplatePermissionError] = useState('');
   const [showTemplatePreview, setShowTemplatePreview] = useState(false);
-  const [darkTemplatePreview, setDarkTemplatePreview] = useState(false);
 
   // Preview
   const [previewData, setPreviewData] = useState<Record<string, string> | null>(null);
@@ -1094,7 +1091,7 @@ const ZnsBulkSendPage: React.FC = () => {
           aria-current={activeTab === 'order-review' ? 'page' : undefined}
           onClick={() => setActiveTab('order-review')}
           className={`flex min-h-28 items-center gap-4 rounded-2xl border px-5 text-left shadow-sm transition-colors ${
-            activeTab === 'order-review' ? 'border-primary bg-primary/5 dark:bg-primary/10' : 'border-border bg-card hover:bg-muted/40'
+            activeTab === 'order-review' ? 'border-primary bg-primary/5' : 'border-border bg-card hover:bg-muted/40'
           }`}
         >
           <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary text-white">
@@ -1111,7 +1108,7 @@ const ZnsBulkSendPage: React.FC = () => {
           aria-current={activeTab === 'message-approval' ? 'page' : undefined}
           onClick={() => setActiveTab('message-approval')}
           className={`flex min-h-28 items-center gap-4 rounded-2xl border px-5 text-left shadow-sm transition-colors ${
-            activeTab === 'message-approval' ? 'border-primary bg-primary/5 dark:bg-primary/10' : 'border-border bg-card hover:bg-muted/40'
+            activeTab === 'message-approval' ? 'border-primary bg-primary/5' : 'border-border bg-card hover:bg-muted/40'
           }`}
         >
           <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary text-white">
@@ -1128,7 +1125,7 @@ const ZnsBulkSendPage: React.FC = () => {
           aria-current={activeTab === 'rating-report' ? 'page' : undefined}
           onClick={() => setActiveTab('rating-report')}
           className={`flex min-h-28 items-center gap-4 rounded-2xl border px-5 text-left shadow-sm transition-colors ${
-            activeTab === 'rating-report' ? 'border-primary bg-primary/5 dark:bg-primary/10' : 'border-border bg-card hover:bg-muted/40'
+            activeTab === 'rating-report' ? 'border-primary bg-primary/5' : 'border-border bg-card hover:bg-muted/40'
           }`}
         >
           <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary text-white">
@@ -1195,7 +1192,7 @@ const ZnsBulkSendPage: React.FC = () => {
               optionClassName="font-normal"
             />
             {templatePermissionError && (
-              <div className="flex items-start gap-2 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-xs text-amber-800 dark:border-amber-900 dark:bg-amber-950/30 dark:text-amber-300">
+              <div className="flex items-start gap-2 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-xs text-amber-800">
                 <AlertTriangle size={14} className="mt-0.5 shrink-0" />
                 <span>{templatePermissionError}. Cần cấp quyền ZBS Template Message cho ứng dụng/OA rồi bấm “Kết nối lại”.</span>
               </div>
@@ -1204,7 +1201,7 @@ const ZnsBulkSendPage: React.FC = () => {
               <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
                 <CheckCircle2 size={14} className="text-green-600" />
                 <span>Template ID: <strong className="font-mono text-foreground">{templateId}</strong></span>
-                <span className="text-green-600 dark:text-green-400">Đã duyệt</span>
+                <span className="text-green-600">Đã duyệt</span>
               </div>
             )}
           </div>
@@ -1232,18 +1229,7 @@ const ZnsBulkSendPage: React.FC = () => {
 
           {showTemplatePreview && previewData && (
             <div className="rounded-xl border border-border bg-muted/40 p-3 space-y-3">
-              <div className="flex items-center justify-between gap-3">
-                <h3 className="font-bold text-foreground">Xem trước Template</h3>
-                <button
-                  type="button"
-                  onClick={() => setDarkTemplatePreview((value) => !value)}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-border bg-background px-2.5 py-1 text-xs text-foreground"
-                  aria-label="Đổi giao diện xem trước Template"
-                >
-                  {darkTemplatePreview ? <Moon size={13} /> : <Sun size={13} />}
-                  Giao diện {darkTemplatePreview ? 'tối' : 'sáng'}
-                </button>
-              </div>
+              <h3 className="font-bold text-foreground">Xem trước Template</h3>
 
               {templateDetail?.preview_url && templateId !== ORDER_REVIEW_TEMPLATE.template_id ? (
                 <iframe
@@ -1252,17 +1238,17 @@ const ZnsBulkSendPage: React.FC = () => {
                   className="h-[520px] w-full rounded-xl border border-border bg-white"
                 />
               ) : templateId === ORDER_REVIEW_TEMPLATE.template_id ? (
-                <div className={`rounded-xl p-4 transition-colors ${darkTemplatePreview ? 'bg-slate-900 text-slate-100' : 'bg-[#f1f3ff] text-slate-900'}`}>
-                  <div className={`mx-auto max-w-md rounded-xl p-5 shadow-sm ${darkTemplatePreview ? 'bg-slate-800' : 'bg-white'}`}>
+                <div className="rounded-xl p-4 bg-[#f1f3ff] text-slate-900">
+                  <div className="mx-auto max-w-md rounded-xl p-5 shadow-sm bg-white">
                     <img src={ORDER_REVIEW_LOGO_URL} alt="Anh Công Nhân" className="mb-4 h-auto max-h-16 max-w-full object-contain" />
                     <h4 className="text-lg font-bold">Đánh giá đơn hàng</h4>
-                    <p className={`mt-3 leading-7 ${darkTemplatePreview ? 'text-slate-200' : 'text-slate-600'}`}>
+                    <p className="mt-3 leading-7 text-slate-600">
                       Trung tâm sửa chữa xe Anh Công Nhân cảm ơn Quý khách hàng{' '}
-                      <strong className={darkTemplatePreview ? 'text-white' : 'text-slate-900'}>
+                      <strong className="text-slate-900">
                         {previewData.customer_name || '<customer_name>'}
                       </strong>{' '}
                       đã tin tưởng sử dụng dịch vụ tại trung tâm vào ngày{' '}
-                      <strong className={darkTemplatePreview ? 'text-white' : 'text-slate-900'}>
+                      <strong className="text-slate-900">
                         {previewData.order_date || '<order_date>'}
                       </strong>. Nhằm nâng cao chất lượng dịch vụ, chúng tôi rất mong nhận được đánh giá phản hồi của Quý khách.
                     </p>
@@ -1272,19 +1258,19 @@ const ZnsBulkSendPage: React.FC = () => {
                   </div>
                 </div>
               ) : isAppointmentReminder ? (
-                <div className={`rounded-xl p-4 transition-colors ${darkTemplatePreview ? 'bg-slate-900 text-slate-100' : 'bg-[#f1f3ff] text-slate-900'}`}>
-                  <div className={`mx-auto max-w-md rounded-xl p-5 shadow-sm ${darkTemplatePreview ? 'bg-slate-800' : 'bg-white'}`}>
+                <div className="rounded-xl p-4 bg-[#f1f3ff] text-slate-900">
+                  <div className="mx-auto max-w-md rounded-xl p-5 shadow-sm bg-white">
                     <img src={ORDER_REVIEW_LOGO_URL} alt="Anh Công Nhân" className="mb-4 h-auto max-h-16 max-w-full object-contain" />
                     <h4 className="text-lg font-bold">Nhắc lịch bảo dưỡng</h4>
-                    <p className={`mt-3 leading-7 ${darkTemplatePreview ? 'text-slate-200' : 'text-slate-600'}`}>
+                    <p className="mt-3 leading-7 text-slate-600">
                       Trung tâm sửa chữa xe Anh Công Nhân xin nhắc Quý khách{' '}
-                      <strong className={darkTemplatePreview ? 'text-white' : 'text-slate-900'}>
+                      <strong className="text-slate-900">
                         {previewData.customer_name || '<customer_name>'}
                       </strong>
                       {(previewData.vehicle_name || previewData.license_plate) && (
                         <>
                           {' '}— xe biển số{' '}
-                          <strong className={darkTemplatePreview ? 'text-white' : 'text-slate-900'}>
+                          <strong className="text-slate-900">
                             {previewData.vehicle_name || previewData.license_plate}
                           </strong>
                         </>
@@ -1293,7 +1279,7 @@ const ZnsBulkSendPage: React.FC = () => {
                       {previewData.maintenance_mileage && (
                         <>
                           {' '}(đã đi được{' '}
-                          <strong className={darkTemplatePreview ? 'text-white' : 'text-slate-900'}>
+                          <strong className="text-slate-900">
                             {previewData.maintenance_mileage} km
                           </strong>
                           )
@@ -1302,7 +1288,7 @@ const ZnsBulkSendPage: React.FC = () => {
                       {previewData.order_date && (
                         <>
                           , lần bảo dưỡng gần nhất vào ngày{' '}
-                          <strong className={darkTemplatePreview ? 'text-white' : 'text-slate-900'}>
+                          <strong className="text-slate-900">
                             {previewData.order_date}
                           </strong>
                         </>
@@ -1310,7 +1296,7 @@ const ZnsBulkSendPage: React.FC = () => {
                       . Quý khách vui lòng sắp xếp thời gian đến trung tâm để được kiểm tra, bảo dưỡng xe kịp thời.
                     </p>
                   </div>
-                  <p className={`mt-3 text-center text-xs ${darkTemplatePreview ? 'text-slate-400' : 'text-slate-500'}`}>
+                  <p className="mt-3 text-center text-xs text-slate-500">
                     * Bản xem trước ước lượng dựa trên dữ liệu điền vào — Zalo chưa trả được layout thật (Template ID {templateId}).
                     Nội dung tin gửi thật sẽ theo đúng mẫu đã được Zalo duyệt, có thể trình bày khác bản xem trước này.
                   </p>
@@ -1577,7 +1563,7 @@ const ZnsBulkSendPage: React.FC = () => {
               Bạn có chắc muốn gửi mẫu <strong className="text-foreground">{templateTen}</strong> tới{' '}
               <strong className="text-foreground">{selectedCustomers.length} khách hàng</strong> đã chọn không?
             </p>
-            <p className="mt-2 text-xs text-amber-600 dark:text-amber-400">
+            <p className="mt-2 text-xs text-amber-600">
               Sau khi xác nhận, hệ thống sẽ bắt đầu gửi ZNS và không thể thu hồi tin đã gửi.
             </p>
             <div className="mt-5 flex justify-end gap-2">

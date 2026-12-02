@@ -115,7 +115,7 @@ const SalesCardCTForm: React.FC<SalesCardCTFormModalProps> = React.memo(({
 
   return createPortal(
     <div className="fixed inset-0 flex items-center justify-center p-4 bg-black/60" style={{ zIndex: 1000 }}>
-      <div className="bg-white dark:bg-slate-900 w-full max-w-3xl rounded-3xl border border-border shadow-2xl overflow-hidden flex flex-col max-h-[90vh]" style={{ zIndex: 1001 }}>
+      <div className="bg-white w-full max-w-3xl rounded-3xl border border-border shadow-2xl overflow-hidden flex flex-col max-h-[90vh]" style={{ zIndex: 1001 }}>
         <div className="px-8 py-5 border-b border-border flex items-center justify-between bg-blue-600/5 shrink-0">
           <h3 className="text-lg font-bold text-foreground flex items-center gap-2">
             <Calculator className="text-blue-600" size={20} />

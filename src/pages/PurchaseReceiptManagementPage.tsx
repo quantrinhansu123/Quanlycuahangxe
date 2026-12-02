@@ -232,7 +232,7 @@ const PurchaseReceiptManagementPage: React.FC = () => {
       {/* Stats Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
         <div className="bg-card p-4 rounded-2xl border border-border shadow-sm flex items-center gap-3.5">
-          <div className="w-12 h-12 rounded-xl bg-blue-500/10 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0">
+          <div className="w-12 h-12 rounded-xl bg-blue-500/10 text-blue-600 flex items-center justify-center shrink-0">
             <Receipt size={24} />
           </div>
           <div>
@@ -242,7 +242,7 @@ const PurchaseReceiptManagementPage: React.FC = () => {
         </div>
 
         <div className="bg-card p-4 rounded-2xl border border-border shadow-sm flex items-center gap-3.5">
-          <div className="w-12 h-12 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
+          <div className="w-12 h-12 rounded-xl bg-emerald-500/10 text-emerald-600 flex items-center justify-center shrink-0">
             <Package size={24} />
           </div>
           <div>
@@ -252,7 +252,7 @@ const PurchaseReceiptManagementPage: React.FC = () => {
         </div>
 
         <div className="bg-card p-4 rounded-2xl border border-border shadow-sm flex items-center gap-3.5">
-          <div className="w-12 h-12 rounded-xl bg-purple-500/10 text-purple-600 dark:text-purple-400 flex items-center justify-center shrink-0">
+          <div className="w-12 h-12 rounded-xl bg-purple-500/10 text-purple-600 flex items-center justify-center shrink-0">
             <DollarSign size={24} />
           </div>
           <div>
@@ -417,9 +417,9 @@ const PurchaseReceiptManagementPage: React.FC = () => {
                       <td className="py-3.5 px-4 text-xs font-semibold">
                         <span className={clsx(
                           'inline-flex rounded-full px-2.5 py-1 whitespace-nowrap',
-                          paymentMethod === 'Tiền mặt' && 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-400',
-                          paymentMethod === 'Chuyển khoản' && 'bg-blue-500/10 text-blue-700 dark:text-blue-400',
-                          paymentMethod === 'Chưa thanh toán' && 'bg-amber-500/10 text-amber-700 dark:text-amber-400'
+                          paymentMethod === 'Tiền mặt' && 'bg-emerald-500/10 text-emerald-700',
+                          paymentMethod === 'Chuyển khoản' && 'bg-blue-500/10 text-blue-700',
+                          paymentMethod === 'Chưa thanh toán' && 'bg-amber-500/10 text-amber-700'
                         )}>
                           {r.trang_thai_thanh_toan || paymentMethod}
                         </span>
@@ -458,7 +458,7 @@ const PurchaseReceiptManagementPage: React.FC = () => {
                                 className={clsx(
                                   'p-1.5 rounded-lg transition-colors',
                                   allowedToManage && deletingId !== r.id
-                                    ? 'text-muted-foreground hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-950/30'
+                                    ? 'text-muted-foreground hover:text-red-500 hover:bg-red-50'
                                     : 'text-muted-foreground/30 cursor-not-allowed'
                                 )}
                                 title={allowedToManage ? 'Xóa phiếu' : 'Chỉ có thể xóa phiếu thuộc cơ sở của bạn'}

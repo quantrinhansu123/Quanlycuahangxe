@@ -802,7 +802,7 @@ export const PurchaseReceiptFormModal: React.FC<PurchaseReceiptFormModalProps> =
                       <button
                         type="button"
                         onClick={() => handleRemoveItem(idx)}
-                        className="p-1.5 text-muted-foreground hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-950/30 rounded-lg transition-colors shrink-0 self-end md:self-center"
+                        className="p-1.5 text-muted-foreground hover:text-red-500 hover:bg-red-50 rounded-lg transition-colors shrink-0 self-end md:self-center"
                         title="Xóa dòng"
                       >
                         <Trash2 size={16} />

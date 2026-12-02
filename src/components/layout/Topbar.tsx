@@ -19,8 +19,6 @@ import {
   User,
   Search,
   X,
-  Sun,
-  Moon,
   RefreshCw
 } from 'lucide-react';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
@@ -88,7 +86,7 @@ export const Topbar: React.FC<TopbarProps> = React.memo(({
   const showMobileSearch = mobileSearch.locationKey === location.key && mobileSearch.open;
   const notificationDropdownRef = useRef<HTMLDivElement>(null);
   const userDropdownRef = useRef<HTMLDivElement>(null);
-  const { avatar, theme, setTheme } = useTheme();
+  const { avatar } = useTheme();
   const { nhanVien, signOut, hasViewAccess } = useAuth();
   const { canRefresh, isRefreshing, refreshCurrentPage } = usePageRefreshActions();
   const canOpenPermissionSettings = hasViewAccess('cai-dat-phan-quyen');
@@ -415,15 +413,6 @@ export const Topbar: React.FC<TopbarProps> = React.memo(({
         </div>
 
         {/* Notifications */}
-        <button
-          type="button"
-          onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
-          className="topbar-theme-button topbar-compact-control flex h-11 w-11 items-center justify-center rounded-xl text-muted-foreground transition-colors hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-          title={theme === 'dark' ? 'Chuyển sang ban ngày' : 'Chuyển sang ban đêm'}
-          aria-label="Chuyển chế độ sáng tối"
-        >
-          {theme === 'dark' ? <Sun size={19} /> : <Moon size={19} />}
-        </button>
         <div className="topbar-notifications relative" ref={notificationDropdownRef}>
           <button
             type="button"

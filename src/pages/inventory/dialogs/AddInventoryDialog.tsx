@@ -76,7 +76,7 @@ const AddInventoryDialog: React.FC<AddInventoryDialogProps> = ({ isOpen, onClose
 
         <form onSubmit={handleSubmit} className="p-6 space-y-4">
           {error && (
-            <div className="bg-red-50 text-red-600 p-4 rounded-xl flex items-center gap-3 text-sm border border-red-100 dark:bg-red-950/20 dark:border-red-900/30">
+            <div className="bg-red-50 text-red-600 p-4 rounded-xl flex items-center gap-3 text-sm border border-red-100">
               <AlertCircle size={20} />
               {error}
             </div>

@@ -481,7 +481,7 @@ const SalesCardFormModal: React.FC<{
 
   return createPortal(
     <div className="fixed inset-0 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/60" style={{ zIndex: 1000 }}>
-      <div className="bg-white dark:bg-slate-900 w-full max-w-3xl rounded-t-3xl sm:rounded-3xl border border-border shadow-2xl flex flex-col max-h-[100dvh] sm:max-h-[90vh] relative overflow-hidden" style={{ zIndex: 1001 }}>
+      <div className="bg-white w-full max-w-3xl rounded-t-3xl sm:rounded-3xl border border-border shadow-2xl flex flex-col max-h-[100dvh] sm:max-h-[90vh] relative overflow-hidden" style={{ zIndex: 1001 }}>
         <div className="px-4 py-3 sm:px-8 sm:py-5 border-b border-border flex items-center justify-between bg-muted/40 shrink-0 gap-2">
           <h3 className="text-sm sm:text-lg font-bold text-foreground flex items-center gap-2 min-w-0">
             <ShoppingCart className="text-primary shrink-0" size={20} />

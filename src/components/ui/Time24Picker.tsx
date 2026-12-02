@@ -18,15 +18,15 @@ export default function Time24Picker({
   const parts = normalized ? normalized.split(':') : ['', '', ''];
   const colors = tone === 'emerald'
     ? {
-      icon: 'text-emerald-600 dark:text-emerald-400',
-      badge: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300',
-      surface: 'border-emerald-200/80 bg-emerald-50/40 dark:border-emerald-900/60 dark:bg-emerald-950/20',
+      icon: 'text-emerald-600',
+      badge: 'bg-emerald-100 text-emerald-800',
+      surface: 'border-emerald-200/80 bg-emerald-50/40',
       focus: 'focus-within:border-emerald-400 focus-within:ring-emerald-500/10',
     }
     : {
-      icon: 'text-orange-600 dark:text-orange-400',
-      badge: 'bg-orange-100 text-orange-800 dark:bg-orange-950/60 dark:text-orange-300',
-      surface: 'border-orange-200/80 bg-orange-50/40 dark:border-orange-900/60 dark:bg-orange-950/20',
+      icon: 'text-orange-600',
+      badge: 'bg-orange-100 text-orange-800',
+      surface: 'border-orange-200/80 bg-orange-50/40',
       focus: 'focus-within:border-orange-400 focus-within:ring-orange-500/10',
     };
 

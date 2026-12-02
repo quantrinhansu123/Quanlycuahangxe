@@ -1,7 +1,5 @@
 import { createContext, useContext } from 'react';
 
-export type Theme = 'light' | 'dark' | 'system';
-
 export const THEME_COLORS = [
   { name: 'Xanh dương', hex: '#3b82f6', class: 'bg-blue-600' },
   { name: 'Tím', hex: '#8b5cf6', class: 'bg-violet-600' },
@@ -29,8 +27,6 @@ export const THEME_SIZES = [
 ];
 
 interface ThemeContextType {
-  theme: Theme;
-  setTheme: (theme: Theme) => void;
   primaryColor: string;
   setPrimaryColor: (color: string) => void;
   font: string;

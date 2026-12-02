@@ -217,7 +217,7 @@ const AddEditCandidateDialog: React.FC<Props> = ({
                   <DatePickerVi
                     value={formBirthDate}
                     onChange={(iso) => setFormField('formBirthDate', iso)}
-                    className="w-full pl-10 pr-4 py-2 bg-muted/10 border border-border rounded-xl text-[13px] focus:outline-none focus:ring-2 focus:ring-primary/10 transition-all scheme-light dark:scheme-dark cursor-pointer"
+                    className="w-full pl-10 pr-4 py-2 bg-muted/10 border border-border rounded-xl text-[13px] focus:outline-none focus:ring-2 focus:ring-primary/10 transition-all scheme-light cursor-pointer"
                   />
                 </div>
               </div>
@@ -244,7 +244,7 @@ const AddEditCandidateDialog: React.FC<Props> = ({
                   <DatePickerVi
                     value={formLatestInterview.length >= 10 ? formLatestInterview.slice(0, 10) : formLatestInterview}
                     onChange={(iso) => setFormField('formLatestInterview', iso)}
-                    className="w-full px-4 py-2 bg-muted/10 border border-border rounded-xl text-[13px] focus:outline-none focus:ring-2 focus:ring-primary/10 transition-all scheme-light dark:scheme-dark cursor-pointer"
+                    className="w-full px-4 py-2 bg-muted/10 border border-border rounded-xl text-[13px] focus:outline-none focus:ring-2 focus:ring-primary/10 transition-all scheme-light cursor-pointer"
                   />
                 </div>
               </div>

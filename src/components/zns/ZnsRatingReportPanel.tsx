@@ -56,16 +56,16 @@ const KNOWN_TEMPLATES: Array<{ template_id: string; template_name: string }> = [
 ];
 
 const ORDER_MESSAGE_STATUS_BADGE: Record<OrderMessageStatus, { label: string; className: string }> = {
-  da_gui: { label: 'Đã gửi', className: 'bg-green-100 text-green-700 dark:bg-green-950/40 dark:text-green-400' },
-  that_bai: { label: 'Thất bại', className: 'bg-red-100 text-red-700 dark:bg-red-950/40 dark:text-red-400' },
-  cho_duyet: { label: 'Chờ duyệt', className: 'bg-amber-100 text-amber-700 dark:bg-amber-950/40 dark:text-amber-400' },
+  da_gui: { label: 'Đã gửi', className: 'bg-green-100 text-green-700' },
+  that_bai: { label: 'Thất bại', className: 'bg-red-100 text-red-700' },
+  cho_duyet: { label: 'Chờ duyệt', className: 'bg-amber-100 text-amber-700' },
 };
 
 const ZNS_LOG_STATUS_BADGE = {
-  thanh_cong: { label: 'Thành công', className: 'bg-green-100 text-green-700 dark:bg-green-950/40 dark:text-green-400' },
-  that_bai: { label: 'Thất bại', className: 'bg-red-100 text-red-700 dark:bg-red-950/40 dark:text-red-400' },
-  cho_gui: { label: 'Chờ gửi', className: 'bg-amber-100 text-amber-700 dark:bg-amber-950/40 dark:text-amber-400' },
-  bo_qua: { label: 'Bỏ qua', className: 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300' },
+  thanh_cong: { label: 'Thành công', className: 'bg-green-100 text-green-700' },
+  that_bai: { label: 'Thất bại', className: 'bg-red-100 text-red-700' },
+  cho_gui: { label: 'Chờ gửi', className: 'bg-amber-100 text-amber-700' },
+  bo_qua: { label: 'Bỏ qua', className: 'bg-slate-100 text-slate-700' },
 } as const;
 
 function formatSentAt(value: string | null): string {
@@ -582,14 +582,14 @@ export const ZnsRatingReportPanel: React.FC = () => {
         </div>
       ) : isOrderConfirmation ? (
         <>
-          <div className="rounded-xl border border-dashed border-amber-300 bg-amber-50 dark:border-amber-900 dark:bg-amber-950/30 p-3 text-xs text-amber-800 dark:text-amber-300">
+          <div className="rounded-xl border border-dashed border-amber-300 bg-amber-50 p-3 text-xs text-amber-800">
             Mẫu "Xác nhận đơn hàng" gửi qua luồng Duyệt tin nhắn, không thu thập điểm đánh giá từ khách —
             bên dưới là thống kê gửi (không có điểm sao/xu hướng đánh giá).
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
             <div className="bg-card border border-border rounded-2xl p-4 flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-blue-100 dark:bg-blue-950/40 flex items-center justify-center shrink-0">
+              <div className="w-10 h-10 rounded-xl bg-blue-100 flex items-center justify-center shrink-0">
                 <Users size={18} className="text-blue-600" />
               </div>
               <div>
@@ -598,7 +598,7 @@ export const ZnsRatingReportPanel: React.FC = () => {
               </div>
             </div>
             <div className="bg-card border border-border rounded-2xl p-4 flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-green-100 dark:bg-green-950/40 flex items-center justify-center shrink-0">
+              <div className="w-10 h-10 rounded-xl bg-green-100 flex items-center justify-center shrink-0">
                 <CheckCircle2 size={18} className="text-green-600" />
               </div>
               <div>
@@ -607,7 +607,7 @@ export const ZnsRatingReportPanel: React.FC = () => {
               </div>
             </div>
             <div className="bg-card border border-border rounded-2xl p-4 flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-red-100 dark:bg-red-950/40 flex items-center justify-center shrink-0">
+              <div className="w-10 h-10 rounded-xl bg-red-100 flex items-center justify-center shrink-0">
                 <XCircle size={18} className="text-red-600" />
               </div>
               <div>
@@ -616,7 +616,7 @@ export const ZnsRatingReportPanel: React.FC = () => {
               </div>
             </div>
             <div className="bg-card border border-border rounded-2xl p-4 flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-amber-100 dark:bg-amber-950/40 flex items-center justify-center shrink-0">
+              <div className="w-10 h-10 rounded-xl bg-amber-100 flex items-center justify-center shrink-0">
                 <Clock size={18} className="text-amber-600" />
               </div>
               <div>
@@ -694,14 +694,14 @@ export const ZnsRatingReportPanel: React.FC = () => {
         </>
       ) : isAppointmentReminder ? (
         <>
-          <div className="rounded-xl border border-dashed border-amber-300 bg-amber-50 dark:border-amber-900 dark:bg-amber-950/30 p-3 text-xs text-amber-800 dark:text-amber-300">
+          <div className="rounded-xl border border-dashed border-amber-300 bg-amber-50 p-3 text-xs text-amber-800">
             Mẫu "Thông báo nhắc đến lịch hẹn" chỉ là tin thông báo, Zalo không thu thập điểm đánh giá từ khách —
             bên dưới là thống kê gửi (không có điểm sao/xu hướng đánh giá).
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
             <div className="bg-card border border-border rounded-2xl p-4 flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-blue-100 dark:bg-blue-950/40 flex items-center justify-center shrink-0">
+              <div className="w-10 h-10 rounded-xl bg-blue-100 flex items-center justify-center shrink-0">
                 <Users size={18} className="text-blue-600" />
               </div>
               <div>
@@ -710,7 +710,7 @@ export const ZnsRatingReportPanel: React.FC = () => {
               </div>
             </div>
             <div className="bg-card border border-border rounded-2xl p-4 flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-green-100 dark:bg-green-950/40 flex items-center justify-center shrink-0">
+              <div className="w-10 h-10 rounded-xl bg-green-100 flex items-center justify-center shrink-0">
                 <CheckCircle2 size={18} className="text-green-600" />
               </div>
               <div>
@@ -719,7 +719,7 @@ export const ZnsRatingReportPanel: React.FC = () => {
               </div>
             </div>
             <div className="bg-card border border-border rounded-2xl p-4 flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-red-100 dark:bg-red-950/40 flex items-center justify-center shrink-0">
+              <div className="w-10 h-10 rounded-xl bg-red-100 flex items-center justify-center shrink-0">
                 <XCircle size={18} className="text-red-600" />
               </div>
               <div>
@@ -728,7 +728,7 @@ export const ZnsRatingReportPanel: React.FC = () => {
               </div>
             </div>
             <div className="bg-card border border-border rounded-2xl p-4 flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-amber-100 dark:bg-amber-950/40 flex items-center justify-center shrink-0">
+              <div className="w-10 h-10 rounded-xl bg-amber-100 flex items-center justify-center shrink-0">
                 <Clock size={18} className="text-amber-600" />
               </div>
               <div>
@@ -788,7 +788,7 @@ export const ZnsRatingReportPanel: React.FC = () => {
           {/* KPI */}
           <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
             <div className="bg-card border border-border rounded-2xl p-4 flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-amber-100 dark:bg-amber-950/40 flex items-center justify-center shrink-0">
+              <div className="w-10 h-10 rounded-xl bg-amber-100 flex items-center justify-center shrink-0">
                 <Star size={18} className="text-amber-500 fill-amber-500" />
               </div>
               <div>
@@ -805,7 +805,7 @@ export const ZnsRatingReportPanel: React.FC = () => {
               </div>
             </div>
             <div className="bg-card border border-border rounded-2xl p-4 flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-blue-100 dark:bg-blue-950/40 flex items-center justify-center shrink-0">
+              <div className="w-10 h-10 rounded-xl bg-blue-100 flex items-center justify-center shrink-0">
                 <Users size={18} className="text-blue-600" />
               </div>
               <div>
@@ -814,7 +814,7 @@ export const ZnsRatingReportPanel: React.FC = () => {
               </div>
             </div>
             <div className="bg-card border border-border rounded-2xl p-4 flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-green-100 dark:bg-green-950/40 flex items-center justify-center shrink-0">
+              <div className="w-10 h-10 rounded-xl bg-green-100 flex items-center justify-center shrink-0">
                 <MessageSquareText size={18} className="text-green-600" />
               </div>
               <div>
@@ -823,7 +823,7 @@ export const ZnsRatingReportPanel: React.FC = () => {
               </div>
             </div>
             <div className="bg-card border border-border rounded-2xl p-4 flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-red-100 dark:bg-red-950/40 flex items-center justify-center shrink-0">
+              <div className="w-10 h-10 rounded-xl bg-red-100 flex items-center justify-center shrink-0">
                 <AlertTriangle size={18} className="text-red-600" />
               </div>
               <div>

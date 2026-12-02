@@ -54,16 +54,16 @@ try {
   await server.listen();
   await server.environments.client.depsOptimizer?.scanProcessing;
   browser = await chromium.launch({ headless: true, channel: process.platform === 'win32' ? 'msedge' : undefined });
-  for (const width of [1440, 375]) for (const dark of [false, true]) {
-    const context = await browser.newContext({ viewport: { width, height: 1000 }, timezoneId: 'Asia/Ho_Chi_Minh', isMobile: width < 640, hasTouch: width < 640 });
-    await context.addInitScript(({ dark }) => {
-      localStorage.setItem('theme', dark ? 'dark' : 'light');
+  for (const width of [1440, 375]) for (const colorScheme of ['light', 'dark']) {
+    const context = await browser.newContext({ viewport: { width, height: 1000 }, colorScheme, timezoneId: 'Asia/Ho_Chi_Minh', isMobile: width < 640, hasTouch: width < 640 });
+    await context.addInitScript(({ colorScheme }) => {
+      if (colorScheme === 'dark') localStorage.setItem('theme', 'dark');
       const OriginalDate = Date;
       globalThis.Date = class extends OriginalDate {
         constructor(...args) { super(...(args.length ? args : ['2026-09-30T10:00:00+07:00'])); }
         static now() { return new OriginalDate('2026-09-30T10:00:00+07:00').getTime(); }
       };
-    }, { dark });
+    }, { colorScheme });
     const errors = [], requests = [];
     await context.route('**/*', async route => {
       const request = route.request(), url = new URL(request.url());
@@ -120,6 +120,15 @@ try {
     };
     await page.goto(origin + '/bao-cao/bieu-do');
     await page.getByRole('button', { name: 'Làm mới', exact: true }).waitFor();
+    const theme = await page.evaluate(() => ({
+      background: getComputedStyle(document.body).backgroundColor,
+      scheme: getComputedStyle(document.documentElement).colorScheme,
+      hasDarkClass: document.documentElement.classList.contains('dark'),
+    }));
+    assert.equal(theme.background, 'rgb(248, 250, 252)');
+    assert.match(theme.scheme, /^(only light|light only)$/);
+    assert.equal(theme.hasDarkClass, false);
+    assert.equal(await page.getByRole('button', { name: 'Chuyển chế độ sáng tối' }).count(), 0);
     await page.locator('input[type=date]').first().fill('2026-09-01');
     await page.locator('input[type=date]').nth(1).fill('2026-09-30');
     await settled();
@@ -136,7 +145,7 @@ try {
     await page.getByRole('button', { name: 'Triệu đồng', exact: true }).click();
     assert.equal(requests.length, baseReads, 'Chart/unit changes reuse the report snapshot');
     await page.locator('section[aria-label="Doanh thu theo ngày"]').scrollIntoViewIfNeeded();
-    await page.screenshot({ path: `${out}/${width}-${dark ? 'dark' : 'light'}.png`, fullPage: true });
+    await page.screenshot({ path: `${out}/${width}-os-${colorScheme}.png`, fullPage: true });
 
     const branchSection = page.getByRole('region', { name: 'Theo cơ sở (theo ngày)', exact: true });
     const colors = await branchSection.locator('i[aria-hidden]').evaluateAll(nodes => nodes.map(node => node.style.background));
@@ -177,7 +186,7 @@ try {
     await page.getByText('Không có dữ liệu trong khoảng thời gian đã chọn.', { exact: true }).waitFor();
     assert.equal(await page.locator('.recharts-wrapper').count(), 0, 'Empty periods show an empty state, not stale charts');
     assert.deepEqual(errors, []);
-    checks.push({ width, dark, fullMonth: true, allDates: true, labelsVisible: true, repeatedDateChanges: true, liveWrites: 0 });
+    checks.push({ width, colorScheme, lightOnly: true, fullMonth: true, allDates: true, labelsVisible: true, repeatedDateChanges: true, liveWrites: 0 });
     await context.close();
     console.log(JSON.stringify(checks.at(-1)));
   }

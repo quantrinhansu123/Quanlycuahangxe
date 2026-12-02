@@ -84,7 +84,7 @@ const Sidebar: React.FC<SidebarProps> = React.memo(({ isOpen, setIsOpen }) => {
             />
           </div>
           <div className={clsx("flex flex-col ml-3 whitespace-nowrap transition-opacity duration-300", !isOpen && "opacity-0 hidden")}>
-            <span className="font-black text-[14px] leading-tight text-slate-900 dark:text-slate-100">
+            <span className="font-black text-[14px] leading-tight text-slate-900">
               ANH CÔNG NHÂN
             </span>
             <span className="text-[10px] text-muted-foreground font-medium leading-tight">Trung tâm sửa chữa xe</span>

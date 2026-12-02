@@ -317,7 +317,7 @@ const CustomerFormModal: React.FC<CustomerFormModalProps> = React.memo(({ isOpen
 
   return createPortal(
     <div className="fixed inset-0 flex items-center justify-center p-4 bg-black/60" style={{ zIndex: 9999999 }}>
-      <div className="bg-white dark:bg-slate-900 w-full max-w-2xl rounded-3xl border border-border shadow-2xl flex flex-col max-h-[90vh] relative overflow-hidden" style={{ zIndex: 10000000 }}>
+      <div className="bg-white w-full max-w-2xl rounded-3xl border border-border shadow-2xl flex flex-col max-h-[90vh] relative overflow-hidden" style={{ zIndex: 10000000 }}>
         <div className="px-8 py-5 border-b border-border flex items-center justify-between bg-muted/40 shrink-0">
           <h3 className="text-lg font-bold text-foreground flex items-center gap-2">
             {customer ? <Edit2 size={20} className="text-primary" /> : <Plus size={20} className="text-primary" />}
@@ -459,10 +459,10 @@ const CustomerFormModal: React.FC<CustomerFormModalProps> = React.memo(({ isOpen
       {/* Duplicate Warning Modal */}
       {duplicateWarning && (
         <div className="fixed inset-0 flex items-center justify-center p-4 bg-black/40" style={{ zIndex: 10000001 }}>
-          <div className="bg-white dark:bg-slate-900 rounded-2xl border border-border shadow-2xl max-w-xl w-full p-6 animate-in zoom-in-95 duration-200">
+          <div className="bg-white rounded-2xl border border-border shadow-2xl max-w-xl w-full p-6 animate-in zoom-in-95 duration-200">
             <div className="flex items-start gap-4">
-              <div className="flex-shrink-0 w-12 h-12 rounded-full bg-yellow-100 dark:bg-yellow-900/30 flex items-center justify-center">
-                <AlertCircle className="w-6 h-6 text-yellow-600 dark:text-yellow-500" />
+              <div className="flex-shrink-0 w-12 h-12 rounded-full bg-yellow-100 flex items-center justify-center">
+                <AlertCircle className="w-6 h-6 text-yellow-600" />
               </div>
               <div className="flex-1 min-w-0">
                 <h3 className="text-lg font-bold text-foreground">

@@ -14,17 +14,17 @@ export interface ActionCardProps {
 }
 
 const colorMap = {
-  red: 'bg-red-50 text-red-700 ring-red-100 dark:bg-red-500/15 dark:text-red-300 dark:ring-red-500/20',
-  green: 'bg-emerald-50 text-emerald-700 ring-emerald-100 dark:bg-emerald-500/15 dark:text-emerald-300 dark:ring-emerald-500/20',
-  pink: 'bg-pink-50 text-pink-700 ring-pink-100 dark:bg-pink-500/15 dark:text-pink-300 dark:ring-pink-500/20',
-  blue: 'bg-blue-50 text-blue-700 ring-blue-100 dark:bg-blue-500/15 dark:text-blue-300 dark:ring-blue-500/20',
-  orange: 'bg-orange-50 text-orange-700 ring-orange-100 dark:bg-orange-500/15 dark:text-orange-300 dark:ring-orange-500/20',
-  teal: 'bg-teal-50 text-teal-700 ring-teal-100 dark:bg-teal-500/15 dark:text-teal-300 dark:ring-teal-500/20',
-  purple: 'bg-violet-50 text-violet-700 ring-violet-100 dark:bg-violet-500/15 dark:text-violet-300 dark:ring-violet-500/20',
-  cyan: 'bg-cyan-50 text-cyan-700 ring-cyan-100 dark:bg-cyan-500/15 dark:text-cyan-300 dark:ring-cyan-500/20',
-  emerald: 'bg-emerald-50 text-emerald-700 ring-emerald-100 dark:bg-emerald-500/15 dark:text-emerald-300 dark:ring-emerald-500/20',
-  amber: 'bg-amber-50 text-amber-800 ring-amber-100 dark:bg-amber-500/15 dark:text-amber-300 dark:ring-amber-500/20',
-  slate: 'bg-slate-100 text-slate-700 ring-slate-200 dark:bg-slate-500/15 dark:text-slate-300 dark:ring-slate-500/20',
+  red: 'bg-red-50 text-red-700 ring-red-100',
+  green: 'bg-emerald-50 text-emerald-700 ring-emerald-100',
+  pink: 'bg-pink-50 text-pink-700 ring-pink-100',
+  blue: 'bg-blue-50 text-blue-700 ring-blue-100',
+  orange: 'bg-orange-50 text-orange-700 ring-orange-100',
+  teal: 'bg-teal-50 text-teal-700 ring-teal-100',
+  purple: 'bg-violet-50 text-violet-700 ring-violet-100',
+  cyan: 'bg-cyan-50 text-cyan-700 ring-cyan-100',
+  emerald: 'bg-emerald-50 text-emerald-700 ring-emerald-100',
+  amber: 'bg-amber-50 text-amber-800 ring-amber-100',
+  slate: 'bg-slate-100 text-slate-700 ring-slate-200',
 };
 
 export const ActionCard: React.FC<ActionCardProps> = ({

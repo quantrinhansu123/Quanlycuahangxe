@@ -97,7 +97,7 @@ export default function AttendanceSettingsPage() {
         </div>
       </section>
 
-      <section className="rounded-2xl border border-blue-200 bg-blue-50/40 p-5 shadow-sm sm:p-6 dark:border-blue-900 dark:bg-blue-950/20">
+      <section className="rounded-2xl border border-blue-200 bg-blue-50/40 p-5 shadow-sm sm:p-6">
         <label className="flex cursor-pointer items-start gap-3">
           <input
             type="checkbox"
@@ -129,7 +129,7 @@ export default function AttendanceSettingsPage() {
             </div>
           </div>
         </div>
-        <div className="mt-4 rounded-xl border border-blue-200 bg-white/70 px-4 py-3 text-sm text-blue-900 dark:bg-background dark:text-blue-100">
+        <div className="mt-4 rounded-xl border border-blue-200 bg-white/70 px-4 py-3 text-sm text-blue-900">
           Công sáng: <strong>{draft.morningCredit}</strong> · Công chiều: <strong>{draft.afternoonCredit}</strong> · Tổng hai buổi: <strong>{totalSplitCredit}</strong>
         </div>
       </section>

@@ -138,7 +138,7 @@ const PersonnelDailyStatsModal: React.FC<PersonnelDailyStatsModalProps> = ({
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                 <div className="bg-card p-4 rounded-xl border border-border shadow-sm flex flex-col gap-2 relative overflow-hidden group">
                   <div className="absolute top-0 right-0 w-16 h-16 bg-blue-500/10 rounded-bl-full -mr-4 -mt-4 transition-transform group-hover:scale-110"></div>
-                  <div className="flex items-center gap-2 text-blue-600 dark:text-blue-400 font-bold text-sm">
+                  <div className="flex items-center gap-2 text-blue-600 font-bold text-sm">
                     <ShoppingCart size={16} />
                     Đơn hàng hoàn thành
                   </div>
@@ -149,7 +149,7 @@ const PersonnelDailyStatsModal: React.FC<PersonnelDailyStatsModalProps> = ({
 
                 <div className="bg-card p-4 rounded-xl border border-border shadow-sm flex flex-col gap-2 relative overflow-hidden group">
                   <div className="absolute top-0 right-0 w-16 h-16 bg-emerald-500/10 rounded-bl-full -mr-4 -mt-4 transition-transform group-hover:scale-110"></div>
-                  <div className="flex items-center gap-2 text-emerald-600 dark:text-emerald-400 font-bold text-sm">
+                  <div className="flex items-center gap-2 text-emerald-600 font-bold text-sm">
                     <DollarSign size={16} />
                     Doanh số hệ thống ghi nhận
                   </div>
@@ -160,7 +160,7 @@ const PersonnelDailyStatsModal: React.FC<PersonnelDailyStatsModalProps> = ({
 
                 <div className="bg-card p-4 rounded-xl border border-border shadow-sm flex flex-col gap-2 relative overflow-hidden group">
                   <div className="absolute top-0 right-0 w-16 h-16 bg-amber-500/10 rounded-bl-full -mr-4 -mt-4 transition-transform group-hover:scale-110"></div>
-                  <div className="flex items-center gap-2 text-amber-600 dark:text-amber-400 font-bold text-sm">
+                  <div className="flex items-center gap-2 text-amber-600 font-bold text-sm">
                     <Clock size={16} />
                     Trạng thái chấm công
                   </div>

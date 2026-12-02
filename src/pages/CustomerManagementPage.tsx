@@ -540,7 +540,7 @@ const CustomerManagementPage: React.FC = () => {
         )}
 
         {rlsBlocked && !fetchError && (
-          <div className="rounded-2xl px-4 py-3 text-sm bg-amber-500/10 text-amber-900 dark:text-amber-200 border border-amber-500/25">
+          <div className="rounded-2xl px-4 py-3 text-sm bg-amber-500/10 text-amber-900 border border-amber-500/25">
             <strong>Quyền đọc bảng khách hàng bị chặn (RLS).</strong>{' '}
             Supabase SQL Editor vẫn thấy dữ liệu nhưng ứng dụng không đọc được qua anon key.
             Vào <strong>Supabase → SQL Editor</strong>, chạy file{' '}

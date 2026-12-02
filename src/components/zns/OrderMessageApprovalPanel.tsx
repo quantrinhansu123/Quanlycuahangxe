@@ -10,9 +10,9 @@ import {
 } from '../../data/znsOrderMessageData';
 
 const STATUS: Record<OrderMessageQueueItem['status'], { label: string; className: string }> = {
-  cho_duyet: { label: 'Chờ duyệt', className: 'bg-amber-100 text-amber-700 dark:bg-amber-950/40 dark:text-amber-300' },
-  da_gui: { label: 'Đã gửi', className: 'bg-green-100 text-green-700 dark:bg-green-950/40 dark:text-green-300' },
-  that_bai: { label: 'Gửi lỗi', className: 'bg-red-100 text-red-700 dark:bg-red-950/40 dark:text-red-300' },
+  cho_duyet: { label: 'Chờ duyệt', className: 'bg-amber-100 text-amber-700' },
+  da_gui: { label: 'Đã gửi', className: 'bg-green-100 text-green-700' },
+  that_bai: { label: 'Gửi lỗi', className: 'bg-red-100 text-red-700' },
 };
 
 const money = (value: number) => new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND', maximumFractionDigits: 0 }).format(value || 0);
@@ -198,7 +198,7 @@ export const OrderMessageApprovalPanel: React.FC = () => {
               type="button"
               disabled={sending || deleting || selectedFailedIds.length === 0}
               onClick={() => setShowBulkDeleteConfirmation(true)}
-              className="inline-flex h-10 items-center justify-center gap-2 rounded-xl border border-red-200 px-4 text-sm font-semibold text-red-600 hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-50 dark:border-red-900/70 dark:text-red-400 dark:hover:bg-red-950/30"
+              className="inline-flex h-10 items-center justify-center gap-2 rounded-xl border border-red-200 px-4 text-sm font-semibold text-red-600 hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-50"
             >
               <Trash2 size={16} />
               Xóa đã chọn ({selectedFailedIds.length})
@@ -290,7 +290,7 @@ export const OrderMessageApprovalPanel: React.FC = () => {
                             onClick={() => setRowToDelete(row)}
                             title="Xóa tin nhắn gửi lại"
                             aria-label={`Xóa tin nhắn gửi lại của đơn ${row.order_code}`}
-                            className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-red-200 text-red-600 hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-45 dark:border-red-900/70 dark:text-red-400 dark:hover:bg-red-950/30"
+                            className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-red-200 text-red-600 hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-45"
                           >
                             <Trash2 size={15} />
                           </button>
