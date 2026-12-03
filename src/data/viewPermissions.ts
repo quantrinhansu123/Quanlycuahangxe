@@ -125,13 +125,13 @@ function lookupStoredViews(
 /** null = không giới hạn (chưa cấu hình trong Cài đặt phân quyền) */
 export function getAllowedViewsForUser(
   viTri: string | null | undefined,
-  coSo: string | null | undefined
+  coSo: string | null | undefined,
+  stored = getStoredPermissionMap()
 ): ViewPermissionKey[] | null {
   const positionKey = normalizePositionKey(viTri ?? '');
   if (!positionKey) return null;
 
   const deptKey = normalizeDepartmentKey(coSo ?? '');
-  const stored = getStoredPermissionMap();
 
   if (deptKey && deptKey !== '*') {
     const exact = lookupStoredViews(
@@ -204,14 +204,15 @@ export function canAccessView(
   viTri: string | null | undefined,
   viewKey: ViewPermissionKey,
   isAdmin: boolean,
-  coSo?: string | null
+  coSo?: string | null,
+  rules?: Record<string, ViewPermissionKey[]>
 ): boolean {
   if (isTechnicianViTri(viTri) && TECHNICIAN_BLOCKED_VIEWS.includes(viewKey)) {
     return false;
   }
   if (viewKey === 'dashboard') return true;
   if (isAdmin) return true;
-  const allowed = getAllowedViewsForUser(viTri, coSo ?? null);
+  const allowed = getAllowedViewsForUser(viTri, coSo ?? null, rules);
   if (allowed === null) return false;
   return expandsViewAccess(allowed, viewKey);
 }

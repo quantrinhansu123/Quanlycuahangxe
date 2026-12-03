@@ -1,4 +1,5 @@
 import { adminClient, corsHeaders, jsonResponse } from "../_shared/zalo.ts";
+import { requireZnsPermission } from "../_shared/znsPermissions.ts";
 
 /**
  * Đổi authorization code (Zalo OAuth) lấy access_token/refresh_token và lưu vào
@@ -10,6 +11,8 @@ import { adminClient, corsHeaders, jsonResponse } from "../_shared/zalo.ts";
  */
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
+  const denial = await requireZnsPermission(req, true);
+  if (denial) return denial;
 
   try {
     const { code, app_id, oa_id } = await req.json();

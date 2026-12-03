@@ -1,7 +1,7 @@
 import React from 'react';
 import { Navigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
-import { getDefaultHomePath } from '../../data/viewPermissions';
+import { DASHBOARD_PATH } from '../../data/viewPermissions';
 import type { ViewPermissionKey } from '../../data/viewPermissions';
 
 interface ProtectedRouteProps {
@@ -17,11 +17,11 @@ const ProtectedRoute: React.FC<ProtectedRouteProps> = ({
   viewKey,
   anyViewKey,
 }) => {
-  const { session, isAdmin, isLoading, hasViewAccess, nhanVien } = useAuth();
+  const { session, isAdmin, isLoading, isViewPermissionsLoading, hasViewAccess } = useAuth();
   const location = useLocation();
 
   // Chờ auth state khởi tạo xong (tránh flash redirect)
-  if (isLoading) {
+  if (isLoading || isViewPermissionsLoading) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-background">
         <div className="w-8 h-8 border-2 border-primary border-t-transparent rounded-full animate-spin" />
@@ -36,8 +36,7 @@ const ProtectedRoute: React.FC<ProtectedRouteProps> = ({
 
   // Trang admin mà không phải admin → về trang chủ
   if (adminOnly && !isAdmin) {
-    const fallback = getDefaultHomePath(nhanVien?.vi_tri, isAdmin, nhanVien?.co_so);
-    return <Navigate to={fallback} replace />;
+    return <Navigate to={DASHBOARD_PATH} replace />;
   }
 
   const deniedByViewKey = viewKey && !hasViewAccess(viewKey);
@@ -47,8 +46,7 @@ const ProtectedRoute: React.FC<ProtectedRouteProps> = ({
     !anyViewKey.some((key) => hasViewAccess(key));
 
   if (deniedByViewKey || deniedByAnyViewKey) {
-    const fallback = getDefaultHomePath(nhanVien?.vi_tri, isAdmin, nhanVien?.co_so);
-    return <Navigate to={fallback} replace />;
+    return <Navigate to={DASHBOARD_PATH} replace />;
   }
 
   return <>{children}</>;

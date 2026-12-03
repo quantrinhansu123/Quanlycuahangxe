@@ -1,4 +1,5 @@
 import { adminClient, corsHeaders, getCustomerRatings, getValidAccessToken, jsonResponse } from "../_shared/zalo.ts";
+import { requireZnsPermission } from "../_shared/znsPermissions.ts";
 
 const PAGE_LIMIT = 100;
 const MAX_PAGES = 1000; // chặn vòng lặp vô hạn nếu Zalo trả total sai lệch
@@ -12,6 +13,8 @@ const MAX_PAGES = 1000; // chặn vòng lặp vô hạn nếu Zalo trả total s
  */
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
+  const denial = await requireZnsPermission(req);
+  if (denial) return denial;
 
   try {
     const { template_id, from_time, to_time } = (await req.json().catch(() => ({}))) as {

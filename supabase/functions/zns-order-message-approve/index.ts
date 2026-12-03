@@ -1,9 +1,12 @@
 import { adminClient, corsHeaders, getValidAccessToken, jsonResponse, sendZnsMessage, toZaloPhone } from "../_shared/zalo.ts";
+import { requireZnsPermission } from "../_shared/znsPermissions.ts";
 
 const ORDER_CONFIRMATION_TEMPLATE_ID = "624663";
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
+  const denial = await requireZnsPermission(req);
+  if (denial) return denial;
 
   try {
     const { queue_ids } = await req.json() as { queue_ids?: string[] };

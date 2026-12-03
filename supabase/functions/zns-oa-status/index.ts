@@ -1,4 +1,5 @@
 import { adminClient, corsHeaders, getValidAccessToken, jsonResponse } from "../_shared/zalo.ts";
+import { requireZnsPermission } from "../_shared/znsPermissions.ts";
 
 /**
  * Trả về trạng thái kết nối Zalo OA cho giao diện (banner "Đã kết nối"/"Chưa kết nối").
@@ -6,6 +7,8 @@ import { adminClient, corsHeaders, getValidAccessToken, jsonResponse } from "../
  */
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
+  const denial = await requireZnsPermission(req);
+  if (denial) return denial;
 
   try {
     const supabaseAdmin = adminClient();

@@ -17,7 +17,7 @@ import {
   setStoredSessionToken,
 } from '../lib/authStorage';
 import { supabase } from '../lib/supabase';
-import { cacheSharedPermissions, getPermissionSaveVersion, loadSharedPermissions } from '../data/sharedViewPermissions';
+import { cacheSharedPermissions, getPermissionSaveVersion, loadSharedPermissions, type PermissionMap } from '../data/sharedViewPermissions';
 
 /** Phiên ứng dụng (lưu local); không dùng Supabase Auth. */
 export interface AppUser {
@@ -66,6 +66,7 @@ interface AuthContextType {
   /** Dùng bộ lọc ngày/tháng/chi nhánh trên trang bán hàng & khách hàng */
   canUseDataFilters: boolean;
   isLoading: boolean;
+  isViewPermissionsLoading: boolean;
   hasViewAccess: (viewKey: ViewPermissionKey) => boolean;
   persistLogin: (nhanVien: NhanVien, sessionToken?: string) => void;
   signOut: () => Promise<void>;
@@ -83,7 +84,8 @@ const AuthContext = createContext<AuthContextType>({
   canViewRevenue: true,
   canUseDataFilters: true,
   isLoading: true,
-  hasViewAccess: () => true,
+  isViewPermissionsLoading: false,
+  hasViewAccess: () => false,
   persistLogin: () => {},
   signOut: async () => {},
 });
@@ -140,7 +142,11 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const [isLoading, setIsLoading] = useState(true);
   const [permVersion, setPermVersion] = useState(0);
   const authVersion = useRef(0);
-  const [permissionsForUser, setPermissionsForUser] = useState<string | null>(null);
+  const [viewPermissions, setViewPermissions] = useState<{
+    employeeId: string;
+    sessionToken: string;
+    rules: PermissionMap | null;
+  } | null>(null);
 
   const clearSession = useCallback(() => {
     authVersion.current++;
@@ -148,6 +154,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     setSession(null);
     setSupabaseUser(null);
     setNhanVien(null);
+    setViewPermissions(null);
   }, []);
 
   const applyNhanVien = useCallback((nv: NhanVien) => {
@@ -160,6 +167,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const persistLogin = useCallback(
     (nv: NhanVien, sessionToken?: string) => {
       authVersion.current++;
+      setViewPermissions(null);
       if (sessionToken) setStoredSessionToken(sessionToken);
       setStoredNhanVien(nv);
       applyNhanVien(nv);
@@ -267,30 +275,47 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     };
   }, []);
 
+  const permissionEmployeeId = nhanVien?.id;
+  const permissionSessionToken = session?.access_token;
+
   useEffect(() => {
-    if (!nhanVien?.id || nhanVien.id === 'demo-nv-uuid') return;
+    if (!permissionEmployeeId || !permissionSessionToken || permissionEmployeeId === 'demo-nv-uuid') return;
     let cancelled = false;
     let requestId = 0;
+    let controller: AbortController | undefined;
     const refresh = async () => {
       const current = ++requestId;
+      const version = authVersion.current;
       const saveVersion = getPermissionSaveVersion();
+      controller?.abort();
+      controller = new AbortController();
+      const scope = { employeeId: permissionEmployeeId, sessionToken: permissionSessionToken };
       try {
-        const permissions = await loadSharedPermissions();
-        if (cancelled || current !== requestId || saveVersion !== getPermissionSaveVersion()) return;
+        const permissions = await loadSharedPermissions(controller.signal);
+        if (cancelled || current !== requestId || version !== authVersion.current) return;
+        if (saveVersion !== getPermissionSaveVersion()) {
+          void refresh();
+          return;
+        }
         cacheSharedPermissions(permissions);
-        setPermissionsForUser(nhanVien.id);
+        setViewPermissions({ ...scope, rules: permissions });
       } catch (error) {
-        if (cancelled || current !== requestId) return;
+        if (cancelled || current !== requestId || version !== authVersion.current) return;
         console.error('[view-permissions] Không tải được phân quyền', error);
-        setPermissionsForUser(null);
+        setViewPermissions({ ...scope, rules: null });
       }
     };
     void refresh();
     const onFocus = () => void refresh();
     window.addEventListener('focus', onFocus);
     const interval = window.setInterval(onFocus, 180000);
-    return () => { cancelled = true; window.removeEventListener('focus', onFocus); window.clearInterval(interval); };
-  }, [nhanVien?.id]);
+    return () => {
+      cancelled = true;
+      controller?.abort();
+      window.removeEventListener('focus', onFocus);
+      window.clearInterval(interval);
+    };
+  }, [permissionEmployeeId, permissionSessionToken]);
 
   const signOut = async () => {
     // Invalidate outstanding reads before awaiting the logout RPC.
@@ -315,14 +340,18 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const canManageOrders = isAdmin || isTechnician || isQuanLy;
   const canViewRevenue = !isTechnician;
   const canUseDataFilters = !isTechnician;
+  const currentViewPermissions = viewPermissions?.employeeId === permissionEmployeeId
+    && viewPermissions?.sessionToken === permissionSessionToken ? viewPermissions : null;
+  const isDemoAccount = permissionEmployeeId === 'demo-nv-uuid';
+  const isViewPermissionsLoading = Boolean(session && !isAdmin && !isDemoAccount && !currentViewPermissions);
 
   const hasViewAccess = useCallback(
     (viewKey: ViewPermissionKey): boolean => {
       void permVersion;
-      if (!isAdmin && nhanVien?.id !== 'demo-nv-uuid' && permissionsForUser !== nhanVien?.id) return viewKey === 'dashboard';
-      return canAccessView(nhanVien?.vi_tri, viewKey, isAdmin, nhanVien?.co_so);
+      if (!isAdmin && !isDemoAccount && !currentViewPermissions?.rules) return viewKey === 'dashboard';
+      return canAccessView(nhanVien?.vi_tri, viewKey, isAdmin, nhanVien?.co_so, currentViewPermissions?.rules ?? undefined);
     },
-    [nhanVien?.id, nhanVien?.vi_tri, nhanVien?.co_so, isAdmin, permVersion, permissionsForUser]
+    [nhanVien?.vi_tri, nhanVien?.co_so, isAdmin, isDemoAccount, permVersion, currentViewPermissions]
   );
 
   return (
@@ -339,6 +368,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         canViewRevenue,
         canUseDataFilters,
         isLoading,
+        isViewPermissionsLoading,
         hasViewAccess,
         persistLogin,
         signOut,

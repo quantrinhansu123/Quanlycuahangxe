@@ -1,4 +1,5 @@
 import { adminClient, corsHeaders, getValidAccessToken, jsonResponse, zaloErrorMessage } from "../_shared/zalo.ts";
+import { requireZnsPermission } from "../_shared/znsPermissions.ts";
 
 type JsonRow = Record<string, unknown>;
 
@@ -7,6 +8,8 @@ const nameOf = (row: JsonRow) => String(row.templateName ?? row.template_name ??
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
+  const denial = await requireZnsPermission(req);
+  if (denial) return denial;
 
   try {
     const tokenResult = await getValidAccessToken(adminClient());

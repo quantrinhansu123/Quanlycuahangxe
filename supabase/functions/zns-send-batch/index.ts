@@ -1,4 +1,5 @@
 import { adminClient, corsHeaders, getValidAccessToken, jsonResponse, sendZnsMessage, toZaloPhone } from "../_shared/zalo.ts";
+import { requireZnsPermission } from "../_shared/znsPermissions.ts";
 
 const MAX_BATCH = 30;
 const DELAY_BETWEEN_SENDS_MS = 150; // [VERIFY] điều chỉnh theo giới hạn tốc độ thực tế của Zalo ZNS
@@ -19,6 +20,8 @@ interface RecipientInput {
  */
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
+  const denial = await requireZnsPermission(req);
+  if (denial) return denial;
 
   try {
     const { campaign_id, recipients } = (await req.json()) as {
