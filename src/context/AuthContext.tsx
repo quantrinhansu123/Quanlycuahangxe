@@ -17,6 +17,7 @@ import {
   setStoredSessionToken,
 } from '../lib/authStorage';
 import { supabase } from '../lib/supabase';
+import { cacheSharedPermissions, getPermissionSaveVersion, loadSharedPermissions } from '../data/sharedViewPermissions';
 
 /** Phiên ứng dụng (lưu local); không dùng Supabase Auth. */
 export interface AppUser {
@@ -139,6 +140,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const [isLoading, setIsLoading] = useState(true);
   const [permVersion, setPermVersion] = useState(0);
   const authVersion = useRef(0);
+  const [permissionsForUser, setPermissionsForUser] = useState<string | null>(null);
 
   const clearSession = useCallback(() => {
     authVersion.current++;
@@ -265,6 +267,31 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     };
   }, []);
 
+  useEffect(() => {
+    if (!nhanVien?.id || nhanVien.id === 'demo-nv-uuid') return;
+    let cancelled = false;
+    let requestId = 0;
+    const refresh = async () => {
+      const current = ++requestId;
+      const saveVersion = getPermissionSaveVersion();
+      try {
+        const permissions = await loadSharedPermissions();
+        if (cancelled || current !== requestId || saveVersion !== getPermissionSaveVersion()) return;
+        cacheSharedPermissions(permissions);
+        setPermissionsForUser(nhanVien.id);
+      } catch (error) {
+        if (cancelled || current !== requestId) return;
+        console.error('[view-permissions] Không tải được phân quyền', error);
+        setPermissionsForUser(null);
+      }
+    };
+    void refresh();
+    const onFocus = () => void refresh();
+    window.addEventListener('focus', onFocus);
+    const interval = window.setInterval(onFocus, 180000);
+    return () => { cancelled = true; window.removeEventListener('focus', onFocus); window.clearInterval(interval); };
+  }, [nhanVien?.id]);
+
   const signOut = async () => {
     // Invalidate outstanding reads before awaiting the logout RPC.
     authVersion.current++;
@@ -292,9 +319,10 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const hasViewAccess = useCallback(
     (viewKey: ViewPermissionKey): boolean => {
       void permVersion;
+      if (!isAdmin && nhanVien?.id !== 'demo-nv-uuid' && permissionsForUser !== nhanVien?.id) return viewKey === 'dashboard';
       return canAccessView(nhanVien?.vi_tri, viewKey, isAdmin, nhanVien?.co_so);
     },
-    [nhanVien?.vi_tri, nhanVien?.co_so, isAdmin, permVersion]
+    [nhanVien?.id, nhanVien?.vi_tri, nhanVien?.co_so, isAdmin, permVersion, permissionsForUser]
   );
 
   return (

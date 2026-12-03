@@ -108,11 +108,8 @@ export function getStoredPermissionMap(): Record<string, ViewPermissionKey[]> {
 
 function resolveStoredViews(
   views: ViewPermissionKey[],
-  positionKey: string
+  _positionKey: string
 ): ViewPermissionKey[] {
-  if (views.length === 0 && positionKey in DEFAULT_VIEW_PERMISSIONS_BY_POSITION) {
-    return DEFAULT_VIEW_PERMISSIONS_BY_POSITION[positionKey];
-  }
   return views;
 }
 
@@ -213,10 +210,9 @@ export function canAccessView(
     return false;
   }
   if (viewKey === 'dashboard') return true;
-  if (viewKey === 'khach-hang' || viewKey === 'don-hang') return true;
   if (isAdmin) return true;
   const allowed = getAllowedViewsForUser(viTri, coSo ?? null);
-  if (allowed === null) return true;
+  if (allowed === null) return false;
   return expandsViewAccess(allowed, viewKey);
 }
 

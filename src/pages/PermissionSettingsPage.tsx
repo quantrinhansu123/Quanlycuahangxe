@@ -1,3 +1,4 @@
+import { loadSharedPermissions, saveSharedPermissions } from '../data/sharedViewPermissions';
 import { useBranches } from '../hooks/useBranches';
 import React, { useEffect, useMemo, useState } from 'react';
 import { Save, Search } from 'lucide-react';
@@ -15,7 +16,6 @@ import {
   POSITION_OPTIONS,
   VIEW_PERMISSION_OPTIONS,
   VIEW_PERMISSION_STORAGE_KEY,
-  VIEW_PERMISSIONS_UPDATED_EVENT,
   type ViewPermissionKey,
 } from '../data/viewPermissions';
 
@@ -58,8 +58,21 @@ const PermissionSettingsPage: React.FC = () => {
   const [phongBan, setPhongBan] = useState<string>(WILDCARD_DEPARTMENT);
   const [viTri, setViTri] = useState<string>(POSITION_OPTIONS[0]);
   const [moduleSearch, setModuleSearch] = useState('');
+  const [loaded, setLoaded] = useState(false);
+  const [saving, setSaving] = useState(false);
+  const [loadError, setLoadError] = useState('');
   const [departmentOptions, setDepartmentOptions] = useState<string[]>([...DEPARTMENT_OPTIONS]);
   const [positionOptions, setPositionOptions] = useState<string[]>([...POSITION_OPTIONS]);
+
+  useEffect(() => {
+    let cancelled = false;
+    loadSharedPermissions().then((map) => {
+      if (!cancelled) { setPermissions(migrateStoredPermissions(map)); setLoaded(true); }
+    }).catch(() => {
+      if (!cancelled) setLoadError('Không tải được phân quyền từ máy chủ. Vui lòng tải lại trang.');
+    });
+    return () => { cancelled = true; };
+  }, []);
 
   useEffect(() => {
     getPersonnel()
@@ -114,7 +127,7 @@ const PermissionSettingsPage: React.FC = () => {
   };
 
   const toggleView = (viewKey: ViewPermissionKey) => {
-    const current = permissions[activeKey] || [];
+    const current = getAllowedViews(activeKey);
     const next = current.includes(viewKey)
       ? current.filter((v) => v !== viewKey)
       : [...current, viewKey];
@@ -129,7 +142,7 @@ const PermissionSettingsPage: React.FC = () => {
     setViewsForActiveKey([]);
   };
 
-  const savePermissions = () => {
+  const savePermissions = async () => {
     const normalized: PermissionMap = {};
     for (const [key, views] of Object.entries(permissions)) {
       if (isCompositePermissionKey(key)) {
@@ -139,10 +152,16 @@ const PermissionSettingsPage: React.FC = () => {
         normalized[buildPermissionKey(WILDCARD_DEPARTMENT, key)] = views;
       }
     }
-    localStorage.setItem(VIEW_PERMISSION_STORAGE_KEY, JSON.stringify(normalized));
-    setPermissions(normalized);
-    window.dispatchEvent(new Event(VIEW_PERMISSIONS_UPDATED_EVENT));
-    window.alert('Đã lưu phân quyền. Menu sẽ cập nhật ngay, không cần đăng xuất.');
+    setSaving(true);
+    try {
+      await saveSharedPermissions(normalized);
+      setPermissions(normalized);
+      window.alert('Đã lưu phân quyền dùng chung.');
+    } catch {
+      window.alert('Không lưu được phân quyền lên máy chủ. Vui lòng thử lại.');
+    } finally {
+      setSaving(false);
+    }
   };
 
   return (
@@ -158,6 +177,7 @@ const PermissionSettingsPage: React.FC = () => {
           <button
             type="button"
             onClick={savePermissions}
+            disabled={!loaded || saving}
             className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-primary text-white font-semibold hover:bg-primary/90"
           >
             <Save size={16} />
@@ -165,6 +185,7 @@ const PermissionSettingsPage: React.FC = () => {
           </button>
         </div>
 
+        {loadError && <p role="alert" className="text-red-600 mb-4">{loadError}</p>}
         {/* Bộ lọc: Phòng ban + Vị trí + tìm module */}
         <div className="rounded-2xl border border-amber-200/80 bg-amber-50/60 p-4 mb-5">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3">
