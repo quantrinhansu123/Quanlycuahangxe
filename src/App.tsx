@@ -158,7 +158,7 @@ function AppRoutes() {
             <Route
               path="/zns/gui-hang-loat"
               element={
-                <ProtectedRoute adminOnly viewKey="zns-gui-hang-loat">
+                <ProtectedRoute viewKey="zns-gui-hang-loat">
                   <ZnsBulkSendPage />
                 </ProtectedRoute>
               }

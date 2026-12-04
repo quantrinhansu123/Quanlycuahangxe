@@ -75,7 +75,7 @@ export const sidebarMenu: SidebarItem[] = [
   ...(!HIDE_KHO_VAN
     ? [{ icon: Box, label: 'Kho vận', path: '/kho-van', viewKey: 'kho-van' as const }]
     : []),
-  { icon: Send, label: 'Gửi ZNS hàng loạt', path: '/zns/gui-hang-loat', adminOnly: true, viewKey: 'zns-gui-hang-loat' },
+  { icon: Send, label: 'Gửi ZNS hàng loạt', path: '/zns/gui-hang-loat', viewKey: 'zns-gui-hang-loat' },
   { icon: ShieldCheck, label: 'Cài đặt phân quyền', path: '/cai-dat/phan-quyen', adminOnly: true, viewKey: 'cai-dat-phan-quyen' },
   { icon: Box, label: 'Quản lý cơ sở', path: '/cai-dat/co-so', adminOnly: true },
   { icon: CalendarClock, label: 'Cài đặt chấm công', path: '/cai-dat/cham-cong', adminOnly: true },

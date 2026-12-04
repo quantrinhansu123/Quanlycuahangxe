@@ -133,7 +133,6 @@ const Dashboard: React.FC = () => {
     () =>
       dashboardModules.filter((module) => {
         if (module.href.startsWith('/cai-dat') && !isAdmin) return false;
-        if (module.href === '/zns/gui-hang-loat' && !isAdmin) return false;
 
         // "Bán hàng" parent card is visible if user has parent or any child permission.
         if (module.href === '/ban-hang') {
