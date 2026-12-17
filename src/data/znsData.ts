@@ -158,7 +158,7 @@ export async function exchangeOauthCode(
   const { data, error } = await supabase.functions.invoke('zns-oauth-exchange', {
     body: { code, app_id: appId, oa_id: oaId },
   });
-  if (error) throw error;
+  if (error) throw new Error(await edgeFunctionErrorMessage(error, 'Không kết nối được Zalo OA'));
   return data;
 }
 
