@@ -8,7 +8,7 @@
   "rewrites": [
     {
       "source": "/api/:function*",
-      "destination": "https://crcqyaphmaxgkrhffevl.supabase.co/functions/v1/:function*"
+      "destination": "https://psmytakkesgkdkxyctpt.supabase.co/functions/v1/:function*"
     },
     {
       "source": "/(.*)",
