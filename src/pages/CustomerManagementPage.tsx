@@ -577,7 +577,7 @@ const CustomerManagementPage: React.FC = () => {
             </div>
             </div>
 
-            {canManageCustomers && (
+            {canManageCustomers && !isTechnician && (
               <button
                 type="button"
                 onClick={() => handleOpenModal()}
