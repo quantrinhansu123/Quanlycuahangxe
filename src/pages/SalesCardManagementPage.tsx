@@ -1749,7 +1749,7 @@ const SalesCardManagementPage: React.FC = () => {
               </div>
             )}
 
-            {canManageOrders && (
+            {canManageOrders && !isTechnician && (
             <button
               onClick={() => handleOpenModal()}
               className="px-2.5 py-1 sm:px-4 sm:py-2 bg-primary hover:bg-primary/90 text-white rounded-lg flex items-center gap-1.5 text-[11px] sm:text-[14px] font-bold transition-all shrink-0 shadow-lg shadow-primary/20"
