@@ -389,10 +389,10 @@ const CandidatesPage: React.FC = () => {
         </div>
       )}
 
-      {/* Hai cột: mỗi cơ sở một bảng (xl+); mobile xếp dọc */}
-      <div className="flex-1 grid grid-cols-1 xl:grid-cols-2 gap-6 min-h-[200px]">
+      {/* Mỗi cơ sở một bảng, xếp dọc trên mọi kích thước màn hình. */}
+      <div className="flex-1 grid grid-cols-1 gap-6 min-h-[200px]">
         {loading && (
-          <div className="xl:col-span-2 bg-card rounded-2xl border border-border shadow-sm flex items-center justify-center py-20">
+          <div className="bg-card rounded-2xl border border-border shadow-sm flex items-center justify-center py-20">
             <div className="text-muted-foreground text-[13px] flex items-center gap-2">
               <Loader2 className="animate-spin" size={24} />
               Đang tải dữ liệu...
@@ -451,7 +451,7 @@ const CandidatesPage: React.FC = () => {
           ))}
 
         {!loading && !fetchError && filteredCandidates.length === 0 && (
-          <div className="xl:col-span-2 bg-card rounded-2xl border border-border shadow-sm">
+          <div className="bg-card rounded-2xl border border-border shadow-sm">
             <div className="px-6 py-20 text-center">
               <div className="flex flex-col items-center justify-center text-muted-foreground">
                 <div className="w-16 h-16 rounded-full bg-muted/20 flex items-center justify-center mb-4">
