@@ -101,8 +101,8 @@ export const OrderMessageApprovalPanel: React.FC = () => {
       if (result.failed) counts.push(`${result.failed} tin lỗi`);
       if (result.unconfirmed) counts.push(`${result.unconfirmed} tin chưa xác nhận kết quả`);
       if (result.remaining) counts.push(`${result.remaining} tin chưa xử lý`);
-      const message = counts.join(', ') + (result.error ? `. ${result.error}` : '');
-      showToast(message, result.error || result.failed || result.unconfirmed ? 'error' : 'success');
+      const message = counts.join(', ') + (result.errors.length ? `. ${result.errors.join('; ')}` : '');
+      showToast(message, result.errors.length || result.failed || result.unconfirmed ? 'error' : 'success');
     } catch (error) {
       showToast(error instanceof Error ? error.message : 'Không thể gửi tin nhắn xác nhận', 'error');
     } finally {

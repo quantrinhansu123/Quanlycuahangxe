@@ -178,10 +178,10 @@ export async function approveOrderMessages(queueIds: string[]): Promise<{
   failed: number;
   unconfirmed: number;
   remaining: number;
-  error?: string;
+  errors: string[];
 }> {
   const ids = [...new Set(queueIds.filter(Boolean))];
-  const summary = { sent: 0, failed: 0, unconfirmed: 0, remaining: ids.length };
+  const summary = { sent: 0, failed: 0, unconfirmed: 0, remaining: ids.length, errors: [] as string[] };
 
   for (let offset = 0; offset < ids.length; offset += ORDER_MESSAGE_BATCH_SIZE) {
     const batch = ids.slice(offset, offset + ORDER_MESSAGE_BATCH_SIZE);
@@ -198,11 +198,8 @@ export async function approveOrderMessages(queueIds: string[]): Promise<{
       summary.failed += data.failed;
       summary.unconfirmed += batch.length - data.results.length;
     } catch (error) {
-      return {
-        ...summary,
-        unconfirmed: summary.unconfirmed + batch.length,
-        error: await edgeFunctionErrorMessage(error, 'Không thể gửi tin nhắn xác nhận'),
-      };
+      summary.unconfirmed += batch.length;
+      summary.errors.push(await edgeFunctionErrorMessage(error, 'Không thể gửi tin nhắn xác nhận'));
     }
   }
   return summary;

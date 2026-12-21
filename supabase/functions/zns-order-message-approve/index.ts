@@ -27,44 +27,54 @@ Deno.serve(async (req) => {
     let failed = 0;
 
     for (const row of rows || []) {
-      const phone84 = toZaloPhone(row.phone || "");
-      if (!phone84) {
-        failed++;
-        const error = "Số điện thoại khách hàng không hợp lệ";
-        await db.from("zns_order_message_queue").update({
-          status: "that_bai", last_error: error, reviewed_at: new Date().toISOString(), send_count: (row.send_count || 0) + 1,
-        }).eq("id", row.id);
-        results.push({ id: row.id, status: "that_bai", error });
-        continue;
-      }
+      try {
+        const phone84 = toZaloPhone(row.phone || "");
+        let status: string;
+        let error: string | undefined;
+        let msgId: string | undefined;
+        let sentTime: string | undefined;
 
-      if ("error" in tokenResult) {
-        failed++;
-        await db.from("zns_order_message_queue").update({
-          status: "that_bai", last_error: tokenResult.error, reviewed_at: new Date().toISOString(), send_count: (row.send_count || 0) + 1,
-        }).eq("id", row.id);
-        results.push({ id: row.id, status: "that_bai", error: tokenResult.error });
-        continue;
-      }
+        if (!phone84) {
+          status = "that_bai";
+          error = "Số điện thoại khách hàng không hợp lệ";
+        } else if ("error" in tokenResult) {
+          status = "that_bai";
+          error = tokenResult.error;
+        } else {
+          const response = await sendZnsMessage(
+            tokenResult.token,
+            phone84,
+            ORDER_CONFIRMATION_TEMPLATE_ID,
+            row.template_data || {},
+            `order${String(row.order_code || row.id).replace(/[^a-zA-Z0-9]/g, "")}`,
+          );
+          status = response.ok ? "da_gui" : "that_bai";
+          error = response.errorMessage;
+          msgId = response.msgId;
+          sentTime = response.sentTime;
+        }
 
-      const response = await sendZnsMessage(
-        tokenResult.token,
-        phone84,
-        ORDER_CONFIRMATION_TEMPLATE_ID,
-        row.template_data || {},
-        `order${String(row.order_code || row.id).replace(/[^a-zA-Z0-9]/g, "")}`,
-      );
-      const status = response.ok ? "da_gui" : "that_bai";
-      if (response.ok) sent++; else failed++;
-      await db.from("zns_order_message_queue").update({
-        status,
-        send_count: (row.send_count || 0) + 1,
-        last_sent_at: response.ok ? new Date().toISOString() : row.last_sent_at,
-        zalo_msg_id: response.msgId || row.zalo_msg_id,
-        last_error: response.errorMessage || null,
-        reviewed_at: new Date().toISOString(),
-      }).eq("id", row.id);
-      results.push({ id: row.id, status, error: response.errorMessage });
+        if (status === "da_gui") sent++; else failed++;
+        const { error: updateError } = await db.from("zns_order_message_queue").update({
+          status,
+          send_count: (row.send_count || 0) + 1,
+          last_sent_at: status === "da_gui" ? sentTime || new Date().toISOString() : row.last_sent_at,
+          zalo_msg_id: msgId || row.zalo_msg_id,
+          last_error: error || null,
+          reviewed_at: new Date().toISOString(),
+        }).eq("id", row.id);
+        if (updateError) {
+          console.error("Failed to update ZNS order message result:", row.id, updateError.message);
+          results.push({ id: row.id, status, error: error || "Đã gửi nhưng không cập nhật được trạng thái hàng đợi" });
+          continue;
+        }
+        results.push({ id: row.id, status, error });
+      } catch (error) {
+        failed++;
+        const message = error instanceof Error ? error.message : String(error);
+        console.error("Failed to process ZNS order message:", row.id, message);
+        results.push({ id: row.id, status: "that_bai", error: message });
+      }
     }
 
     return jsonResponse({ sent, failed, results });
