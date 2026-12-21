@@ -93,19 +93,21 @@ export const OrderMessageApprovalPanel: React.FC = () => {
   };
 
   const send = async (ids: string[]) => {
-    if (!ids.length) return;
+    if (!ids.length || sending || deleting) return;
     setSending(true);
     try {
       const result = await approveOrderMessages(ids);
-      showToast(
-        result.failed ? `Đã gửi ${result.sent} tin, ${result.failed} tin lỗi` : `Đã gửi thành công ${result.sent} tin nhắn`,
-        result.failed ? 'error' : 'success',
-      );
-      setSelectedIds(new Set());
-      await load();
+      const counts = [`Đã gửi ${result.sent} tin`];
+      if (result.failed) counts.push(`${result.failed} tin lỗi`);
+      if (result.unconfirmed) counts.push(`${result.unconfirmed} tin chưa xác nhận kết quả`);
+      if (result.remaining) counts.push(`${result.remaining} tin chưa xử lý`);
+      const message = counts.join(', ') + (result.error ? `. ${result.error}` : '');
+      showToast(message, result.error || result.failed || result.unconfirmed ? 'error' : 'success');
     } catch (error) {
       showToast(error instanceof Error ? error.message : 'Không thể gửi tin nhắn xác nhận', 'error');
     } finally {
+      setSelectedIds(new Set());
+      await load();
       setSending(false);
     }
   };
@@ -187,6 +189,7 @@ export const OrderMessageApprovalPanel: React.FC = () => {
                 <input
                   type="date"
                   value={dateFilter}
+                  disabled={sending}
                   onChange={(event) => setDateFilter(event.target.value)}
                   className="h-10 w-full rounded-xl border border-border bg-background px-3 text-sm outline-none focus:border-primary"
                 />
@@ -205,7 +208,7 @@ export const OrderMessageApprovalPanel: React.FC = () => {
             </button>
           <button
             type="button"
-            disabled={sending || selectedIds.size === 0}
+            disabled={sending || deleting || loading || !!loadError || selectedIds.size === 0}
             onClick={() => void send([...selectedIds])}
             className="inline-flex h-10 shrink-0 items-center justify-center gap-2 rounded-xl bg-primary px-4 text-sm font-semibold text-white disabled:cursor-not-allowed disabled:opacity-50"
           >
@@ -232,7 +235,7 @@ export const OrderMessageApprovalPanel: React.FC = () => {
               <thead>
                 <tr className="border-b border-border bg-muted/30 text-left text-xs font-semibold uppercase tracking-wide text-muted-foreground">
                   <th className="px-4 py-3">
-                    <input type="checkbox" checked={pendingRows.length > 0 && selectedIds.size === pendingRows.length} onChange={toggleAll} />
+                    <input type="checkbox" disabled={sending} checked={pendingRows.length > 0 && selectedIds.size === pendingRows.length} onChange={toggleAll} />
                   </th>
                   <th className="px-3 py-3">Mã đơn hàng</th>
                   <th className="px-3 py-3">Sản phẩm / Dịch vụ</th>
@@ -276,7 +279,7 @@ export const OrderMessageApprovalPanel: React.FC = () => {
                         <div className="flex items-center gap-2">
                         <button
                           type="button"
-                          disabled={!canSend || sending}
+                          disabled={!canSend || sending || deleting}
                           onClick={() => void send([row.id])}
                           className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg border border-primary/30 px-3 py-1.5 text-sm font-semibold text-primary disabled:cursor-not-allowed disabled:opacity-45"
                         >

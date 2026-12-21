@@ -4,6 +4,7 @@ import { normalizeVnPhoneDigits } from '../lib/phoneUtils';
 import { getCustomerServiceHistory } from './customerData';
 import { clampZnsParam } from '../lib/znsServiceName';
 import { chunkArray, type SalesCard } from './salesCardData';
+import { edgeFunctionErrorMessage } from '../lib/edgeFunctionError';
 
 export type ZnsCampaignStatus = 'nhap' | 'dang_gui' | 'hoan_thanh' | 'hoan_thanh_co_loi' | 'huy';
 export type ZnsLogStatus = 'cho_gui' | 'thanh_cong' | 'that_bai' | 'bo_qua';
@@ -105,19 +106,6 @@ export interface ZnsTemplateSummary {
 export interface ZnsTemplateDetail extends ZnsTemplateSummary {
   preview_url?: string | null;
   parameters?: Array<{ name: string; type: string }>;
-}
-
-async function edgeFunctionErrorMessage(error: unknown, fallback: string): Promise<string> {
-  const context = (error as { context?: Response } | null)?.context;
-  if (context && typeof context.clone === 'function') {
-    try {
-      const body = await context.clone().json() as { error?: string; message?: string };
-      if (body.error || body.message) return body.error || body.message || fallback;
-    } catch {
-      // Phản hồi không phải JSON: dùng thông báo mặc định phía dưới.
-    }
-  }
-  return error instanceof Error ? error.message : fallback;
 }
 
 /** Trạng thái kết nối Zalo OA — dùng cho banner trên trang gửi ZNS. */

@@ -1,5 +1,6 @@
 import { supabase } from '../lib/supabase';
 import { fetchAllPages } from '../lib/fetchAllPages';
+import { edgeFunctionErrorMessage } from '../lib/edgeFunctionError';
 
 export type OrderMessageStatus = 'cho_duyet' | 'da_gui' | 'that_bai';
 
@@ -164,16 +165,47 @@ export async function listOrderMessageQueue(date?: string): Promise<OrderMessage
   return syncQueueCustomerSnapshots(data);
 }
 
-export async function approveOrderMessages(queueIds: string[]): Promise<{
+type OrderMessageBatchResult = {
   sent: number;
   failed: number;
   results: Array<{ id: string; status: OrderMessageStatus; error?: string }>;
+};
+
+const ORDER_MESSAGE_BATCH_SIZE = 30; // Limit enforced by zns-order-message-approve.
+
+export async function approveOrderMessages(queueIds: string[]): Promise<{
+  sent: number;
+  failed: number;
+  unconfirmed: number;
+  remaining: number;
+  error?: string;
 }> {
-  const { data, error } = await supabase.functions.invoke('zns-order-message-approve', {
-    body: { queue_ids: queueIds },
-  });
-  if (error) throw error;
-  return data;
+  const ids = [...new Set(queueIds.filter(Boolean))];
+  const summary = { sent: 0, failed: 0, unconfirmed: 0, remaining: ids.length };
+
+  for (let offset = 0; offset < ids.length; offset += ORDER_MESSAGE_BATCH_SIZE) {
+    const batch = ids.slice(offset, offset + ORDER_MESSAGE_BATCH_SIZE);
+    summary.remaining -= batch.length;
+    try {
+      const { data, error } = await supabase.functions.invoke<OrderMessageBatchResult>('zns-order-message-approve', {
+        body: { queue_ids: batch },
+      });
+      if (error) throw error;
+      if (!data || !Array.isArray(data.results) || !Number.isInteger(data.sent) || !Number.isInteger(data.failed)) {
+        throw new Error('Phản hồi duyệt tin nhắn không hợp lệ');
+      }
+      summary.sent += data.sent;
+      summary.failed += data.failed;
+      summary.unconfirmed += batch.length - data.results.length;
+    } catch (error) {
+      return {
+        ...summary,
+        unconfirmed: summary.unconfirmed + batch.length,
+        error: await edgeFunctionErrorMessage(error, 'Không thể gửi tin nhắn xác nhận'),
+      };
+    }
+  }
+  return summary;
 }
 
 export async function deleteFailedOrderMessage(queueId: string): Promise<void> {
